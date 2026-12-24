@@ -319,9 +319,24 @@ exports.getSubscribeAccountForUser = async (req, res) => {
           }
         })
       };
-      res.setHeader('Content-Disposition', 'attachment; filename="www.seaitech.net"');
-      res.setHeader('profile-web-page-url', 'https://www.seaitech.net');
-      res.setHeader('profile-update-interval', '24');
+      const appConfig = appRequire('services/config');
+      const siteUrl = appConfig.get('plugins.webgui.site') || '';
+      const clashTitle =
+        appConfig.get('plugins.webgui.clashTitle') ||
+        (siteUrl ? siteUrl.replace(/^https?:\/\//i, '').replace(/\/.*$/, '') : '') ||
+        (baseSetting && baseSetting.title) ||
+        'ssmgr';
+      const updateInterval = String(appConfig.get('plugins.webgui.clashUpdateInterval') || 24);
+      const asciiTitle = String(clashTitle).replace(/[^\x20-\x7E]|["\\]/g, '_') || 'ssmgr';
+
+      res.setHeader(
+        'Content-Disposition',
+        `attachment; filename="${asciiTitle}"; filename*=UTF-8''${encodeURIComponent(clashTitle)}`
+      );
+      if (siteUrl) {
+        res.setHeader('profile-web-page-url', siteUrl);
+      }
+      res.setHeader('profile-update-interval', updateInterval);
       return res.send(yaml.safeDump(generatedConfig));
     }
     if(type === 'mellow') {
