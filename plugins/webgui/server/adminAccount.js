@@ -319,6 +319,9 @@ exports.getSubscribeAccountForUser = async (req, res) => {
           }
         })
       };
+      res.setHeader('Content-Disposition', 'attachment; filename="www.seaitech.net"');
+      res.setHeader('profile-web-page-url', 'https://www.seaitech.net');
+      res.setHeader('profile-update-interval', '24');
       return res.send(yaml.safeDump(generatedConfig));
     }
     if(type === 'mellow') {
