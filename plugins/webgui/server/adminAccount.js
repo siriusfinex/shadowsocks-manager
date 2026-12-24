@@ -319,24 +319,21 @@ exports.getSubscribeAccountForUser = async (req, res) => {
           }
         })
       };
-      const appConfig = appRequire('services/config');
-      const siteUrl = appConfig.get('plugins.webgui.site') || '';
-      const clashTitle =
-        appConfig.get('plugins.webgui.clashTitle') ||
-        (siteUrl ? siteUrl.replace(/^https?:\/\//i, '').replace(/\/.*$/, '') : '') ||
-        (baseSetting && baseSetting.title) ||
-        'ssmgr';
-      const updateInterval = String(appConfig.get('plugins.webgui.clashUpdateInterval') || 24);
-      const asciiTitle = String(clashTitle).replace(/[^\x20-\x7E]|["\\]/g, '_') || 'ssmgr';
 
-      res.setHeader(
-        'Content-Disposition',
-        `attachment; filename="${asciiTitle}"; filename*=UTF-8''${encodeURIComponent(clashTitle)}`
-      );
+      const appConfig = appRequire('services/config');
+      const clashSubscribeTitle = appConfig.get('plugins.webgui.clashSubscribeTitle');
+      const siteUrl = appConfig.get('plugins.webgui.site');
+      const updateInterval = appConfig.get('plugins.webgui.clashUpdateInterval');
+
+      if (clashSubscribeTitle) {
+        res.setHeader('Content-Disposition', `attachment; filename="${clashSubscribeTitle}"`);
+      }
       if (siteUrl) {
         res.setHeader('profile-web-page-url', siteUrl);
       }
-      res.setHeader('profile-update-interval', updateInterval);
+      if (updateInterval) {
+        res.setHeader('profile-update-interval', String(updateInterval));
+      }
       return res.send(yaml.safeDump(generatedConfig));
     }
     if(type === 'mellow') {
