@@ -73,12 +73,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/shadowsocks/shadowsocks-manager.git"
+    "url": "git+https://github.com/siriusfinex/shadowsocks-manager.git"
   },
   "bugs": {
-    "url": "https://github.com/shadowsocks/shadowsocks-manager/issues"
+    "url": "https://github.com/siriusfinex/shadowsocks-manager/issues"
   },
-  "homepage": "https://github.com/shadowsocks/shadowsocks-manager#readme",
+  "homepage": "https://github.com/siriusfinex/shadowsocks-manager#readme",
   "bin": {
     "ssmgr": "./bin/ssmgr"
   }

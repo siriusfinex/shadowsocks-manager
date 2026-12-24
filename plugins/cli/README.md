@@ -69,6 +69,6 @@ If you have more than one shadowsocks server or you have to count the flows, you
 
 ## Screenshot
 
-![cli01](https://github.com/shadowsocks/shadowsocks-manager/blob/master/plugins/cli/screenshot/cli01.png)
+![cli01](https://github.com/siriusfinex/shadowsocks-manager/blob/master/plugins/cli/screenshot/cli01.png)
 
-![cli02](https://github.com/shadowsocks/shadowsocks-manager/blob/master/plugins/cli/screenshot/cli02.png)
+![cli02](https://github.com/siriusfinex/shadowsocks-manager/blob/master/plugins/cli/screenshot/cli02.png)

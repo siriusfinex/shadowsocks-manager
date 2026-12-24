@@ -53,8 +53,8 @@ This plugin can control shadowsocks through a telegram bot.
 
 ### List
 
-![Telegram01](https://github.com/shadowsocks/shadowsocks-manager/blob/master/plugins/telegram/screenshot/telegram01.png)
+![Telegram01](https://github.com/siriusfinex/shadowsocks-manager/blob/master/plugins/telegram/screenshot/telegram01.png)
 
 ### Flow
 
-![Telegram02](https://github.com/shadowsocks/shadowsocks-manager/blob/master/plugins/telegram/screenshot/telegram02.png)
+![Telegram02](https://github.com/siriusfinex/shadowsocks-manager/blob/master/plugins/telegram/screenshot/telegram02.png)

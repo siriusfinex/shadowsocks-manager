@@ -13,7 +13,7 @@ Base on Node.js and SQLite.
 
 For more details, you can see [docs](https://shadowsocks.github.io/shadowsocks-manager/).
 
-If you want to use the old version, please switch to [this branch](https://github.com/shadowsocks/shadowsocks-manager/tree/version1).
+If you want to use the old version, please switch to [this branch](https://github.com/siriusfinex/shadowsocks-manager/tree/version1).
 
 ## WebGUI Demo:
 
@@ -34,7 +34,7 @@ If you want to use the old version, please switch to [this branch](https://githu
 ### From source:
 
 ```
-git clone https://github.com/shadowsocks/shadowsocks-manager.git
+git clone https://github.com/siriusfinex/shadowsocks-manager.git
 cd shadowsocks-manager
 npm i
 ```
@@ -139,9 +139,9 @@ The listening address in `--manager-address` of step 1 and in `shadowsocks -> ad
 
 ### Plugins
 
-[telegram](https://github.com/shadowsocks/shadowsocks-manager/blob/master/plugins/telegram/README.md)  
-[freeAccount](https://github.com/shadowsocks/shadowsocks-manager/blob/master/plugins/freeAccount/README.md)  
-[webgui](https://github.com/shadowsocks/shadowsocks-manager/blob/master/plugins/webgui/README.md)  
+[telegram](https://github.com/siriusfinex/shadowsocks-manager/blob/master/plugins/telegram/README.md)  
+[freeAccount](https://github.com/siriusfinex/shadowsocks-manager/blob/master/plugins/freeAccount/README.md)  
+[webgui](https://github.com/siriusfinex/shadowsocks-manager/blob/master/plugins/webgui/README.md)  
 
 ### Parameter
 
@@ -168,7 +168,7 @@ First, ssmgr will read the config file in `--config`, and other parameters(`-det
 
 ### Translate
 
-If your want to help to translate it to other languages, please edit files [here](https://github.com/shadowsocks/shadowsocks-manager/tree/dev/plugins/webgui/public/translate) and give me a pull request.
+If your want to help to translate it to other languages, please edit files [here](https://github.com/siriusfinex/shadowsocks-manager/tree/dev/plugins/webgui/public/translate) and give me a pull request.
 
 ### Telegram Group
 Join the group if you have some problem: [https://t.me/ssmgr](https://t.me/ssmgr)

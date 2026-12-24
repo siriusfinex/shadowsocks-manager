@@ -23,7 +23,7 @@ telegram.on('message', message => {
   flow{number}min
   flow{number}hour
 
-Read more info at https://github.com/shadowsocks/shadowsocks-manager/tree/master/plugins/telegram/README.md
+Read more info at https://github.com/siriusfinex/shadowsocks-manager/tree/master/plugins/telegram/README.md
 `;
     telegram.emit('send', message, str);
   }

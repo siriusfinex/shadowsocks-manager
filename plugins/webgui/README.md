@@ -7,7 +7,7 @@ This plugin provide a webgui to control shadowsocks.
 [https://wall.gyteng.com](https://wall.gyteng.com)
 
 ## Usage
-1. Make sure your have read the usage according the [main readme page](https://github.com/shadowsocks/shadowsocks-manager/blob/master/README.md).
+1. Make sure your have read the usage according the [main readme page](https://github.com/siriusfinex/shadowsocks-manager/blob/master/README.md).
 
 2. Create a config file in `~/.ssmgr/webgui.yml`:
 
@@ -71,8 +71,8 @@ This plugin provide a webgui to control shadowsocks.
 
 ## Screenshot
 
-![Webgui01](https://github.com/shadowsocks/shadowsocks-manager/blob/master/plugins/webgui/screenshot/01.png)  
-![Webgui02](https://github.com/shadowsocks/shadowsocks-manager/blob/master/plugins/webgui/screenshot/02.png)  
-![Webgui03](https://github.com/shadowsocks/shadowsocks-manager/blob/master/plugins/webgui/screenshot/03.png)  
-![Webgui04](https://github.com/shadowsocks/shadowsocks-manager/blob/master/plugins/webgui/screenshot/04.png)  
-![Webgui05](https://github.com/shadowsocks/shadowsocks-manager/blob/master/plugins/webgui/screenshot/05.png)  
+![Webgui01](https://github.com/siriusfinex/shadowsocks-manager/blob/master/plugins/webgui/screenshot/01.png)  
+![Webgui02](https://github.com/siriusfinex/shadowsocks-manager/blob/master/plugins/webgui/screenshot/02.png)  
+![Webgui03](https://github.com/siriusfinex/shadowsocks-manager/blob/master/plugins/webgui/screenshot/03.png)  
+![Webgui04](https://github.com/siriusfinex/shadowsocks-manager/blob/master/plugins/webgui/screenshot/04.png)  
+![Webgui05](https://github.com/siriusfinex/shadowsocks-manager/blob/master/plugins/webgui/screenshot/05.png)  

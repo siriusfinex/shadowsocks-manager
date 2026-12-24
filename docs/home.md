@@ -14,4 +14,4 @@ Shadowsocks-Manager 是一个基于`Node.js`开发的 shadowsocks 多用户管�
 
 ## License {docsify-ignore}
 
-* [GPLv3](https://github.com/shadowsocks/shadowsocks-manager/blob/master/LICENSE)
+* [GPLv3](https://github.com/siriusfinex/shadowsocks-manager/blob/master/LICENSE)
