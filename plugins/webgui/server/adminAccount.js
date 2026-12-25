@@ -309,6 +309,7 @@ exports.getSubscribeAccountForUser = async (req, res) => {
             server: server.host,
             port: server.tjPort,
             password: `${subscribeAccount.account.port}:${subscribeAccount.account.password}`,
+            udp: true,
           }))
         ],
         'proxy-groups': clashConfig['proxy-groups'].map(group => {
