@@ -5,6 +5,7 @@ const net = require('net');
 const knex = appRequire('init/knex').knex;
 const flowPlugin = appRequire('plugins/flowSaver/flow');
 const moment = require('moment');
+const appConfig = appRequire('services/config');
 
 const formatMacAddress = mac => mac.replace(/-/g, '').replace(/:/g, '').toLowerCase();
 
@@ -276,6 +277,7 @@ exports.getSubscribeAccountForUser = async (req, res) => {
         ...subscribeAccount.server,
       ];
     }
+    const clientSubscribeTitle = appConfig.get('plugins.webgui.clientSubscribeTitle');
     if(type === 'ssd') {
       return res.send('ssd://' + Buffer.from(JSON.stringify(ssdInfo)).toString('base64'));
     }
@@ -320,13 +322,11 @@ exports.getSubscribeAccountForUser = async (req, res) => {
         })
       };
 
-      const appConfig = appRequire('services/config');
-      const clashSubscribeTitle = appConfig.get('plugins.webgui.clashSubscribeTitle');
       const siteUrl = appConfig.get('plugins.webgui.site');
       const updateInterval = appConfig.get('plugins.webgui.clashUpdateInterval');
 
-      if (clashSubscribeTitle) {
-        res.setHeader('Content-Disposition', `attachment; filename="${clashSubscribeTitle}"`);
+      if (clientSubscribeTitle) {
+        res.setHeader('Content-Disposition', `attachment; filename*=UTF-8''${encodeURIComponent(clientSubscribeTitle)}`);
       }
       if (siteUrl) {
         res.setHeader('profile-web-page-url', siteUrl);
@@ -388,7 +388,12 @@ exports.getSubscribeAccountForUser = async (req, res) => {
       const tjServers = trojanServers.map(s => 
         `trojan://${encodeURIComponent(`${subscribeAccount.account.port}:${subscribeAccount.account.password}`)}@${s.host}:${s.tjPort}#${encodeURIComponent(s.subscribeName || s.name)}`
       );
-      return res.send(Buffer.from([...ssServers, ...tjServers].join('\r\n')).toString('base64'));
+      const lines = [...ssServers, ...tjServers];
+      if (clientSubscribeTitle) {
+        lines.unshift(`REMARKS=${clientSubscribeTitle}`);
+        res.setHeader('Content-Disposition', `attachment; filename*=UTF-8''${encodeURIComponent(clientSubscribeTitle)}`);
+      }
+      return res.send(Buffer.from(lines.join('\r\n')).toString('base64'));
     }
     const result = subscribeAccount.server.map(s => {
       if(type === 'potatso') {
