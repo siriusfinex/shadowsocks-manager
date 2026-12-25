@@ -1,3 +1,7 @@
+if (process.argv.includes('-V') || process.argv.includes('--version')) {
+  console.log(`shadowsocks-manager ${require('./package.json').version}`);
+  process.exit(0);
+}
 const cluster = require('cluster');
 if(!process.env.numCPUs) {
   process.env.numCPUs = 1;
