@@ -186,8 +186,9 @@ exports.getSubscribeAccountForUser = async (req, res) => {
     const baseSetting = await knex('webguiSetting').where({
       key: 'base'
     }).then(s => s[0]).then(s => JSON.parse(s.value));
+    const clientSubscribeTitle = appConfig.get('plugins.webgui.clientSubscribeTitle');
     const ssdInfo = {
-      airport: 'ssmgr',
+      airport: clientSubscribeTitle || 'ssmgr',
       port: subscribeAccount.account.port,
       encryption: 'aes-256-gcm',
       password: subscribeAccount.account.password,
@@ -277,7 +278,9 @@ exports.getSubscribeAccountForUser = async (req, res) => {
         ...subscribeAccount.server,
       ];
     }
-    const clientSubscribeTitle = appConfig.get('plugins.webgui.clientSubscribeTitle');
+    if (clientSubscribeTitle) {
+      res.setHeader('Content-Disposition', `attachment; filename*=UTF-8''${encodeURIComponent(clientSubscribeTitle)}`);
+    }
     if(type === 'ssd') {
       return res.send('ssd://' + Buffer.from(JSON.stringify(ssdInfo)).toString('base64'));
     }
@@ -325,9 +328,6 @@ exports.getSubscribeAccountForUser = async (req, res) => {
       const siteUrl = appConfig.get('plugins.webgui.site');
       const updateInterval = appConfig.get('plugins.webgui.clashUpdateInterval');
 
-      if (clientSubscribeTitle) {
-        res.setHeader('Content-Disposition', `attachment; filename*=UTF-8''${encodeURIComponent(clientSubscribeTitle)}`);
-      }
       if (siteUrl) {
         res.setHeader('profile-web-page-url', siteUrl);
       }
@@ -376,7 +376,7 @@ exports.getSubscribeAccountForUser = async (req, res) => {
       });
       return res.json({
         version: 1,
-        remarks: 'ssmgr',
+        remarks: clientSubscribeTitle || 'ssmgr',
         servers,
       });
     }
@@ -391,7 +391,6 @@ exports.getSubscribeAccountForUser = async (req, res) => {
       const lines = [...ssServers, ...tjServers];
       if (clientSubscribeTitle) {
         lines.unshift(`REMARKS=${clientSubscribeTitle}`);
-        res.setHeader('Content-Disposition', `attachment; filename*=UTF-8''${encodeURIComponent(clientSubscribeTitle)}`);
       }
       return res.send(Buffer.from(lines.join('\r\n')).toString('base64'));
     }
@@ -399,7 +398,7 @@ exports.getSubscribeAccountForUser = async (req, res) => {
       if(type === 'potatso') {
         return 'ss://' + Buffer.from(s.method + ':' + subscribeAccount.account.password + '@' + s.host + ':' + (subscribeAccount.account.port + s.shift)).toString('base64') + '#' + (s.subscribeName || s.name);
       } else if(type === 'ssr') {
-        return 'ssr://' + urlsafeBase64(s.host + ':' + (subscribeAccount.account.port + s.shift) + ':origin:' + s.method + ':plain:' + urlsafeBase64(subscribeAccount.account.password) +  '/?obfsparam=&remarks=' + urlsafeBase64(s.subscribeName || s.name) + '&group=' + urlsafeBase64(baseSetting.title));
+        return 'ssr://' + urlsafeBase64(s.host + ':' + (subscribeAccount.account.port + s.shift) + ':origin:' + s.method + ':plain:' + urlsafeBase64(subscribeAccount.account.password) +  '/?obfsparam=&remarks=' + urlsafeBase64(s.subscribeName || s.name) + '&group=' + urlsafeBase64(clientSubscribeTitle || baseSetting.title));
       }
     }).join('\r\n');
     return res.send(Buffer.from(result).toString('base64'));
