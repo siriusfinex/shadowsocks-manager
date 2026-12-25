@@ -41,7 +41,7 @@ app.factory('subscribeDialog', [ '$mdDialog', '$http', 'configManager', ($mdDial
     controller: ['$scope', '$mdMedia', '$mdDialog', 'bind', 'configManager', '$mdToast', function($scope, $mdMedia, $mdDialog, bind, configManager, $mdToast) {
       $scope.publicInfo = bind;
       $scope.publicInfo.types = [
-        'android', 'shadowrocket', 'potatso', 'ssr', 'ssd', 'clash', 'mellow', 'surfboard',
+        'android', 'shadowrocket', 'potatso', 'ssr', 'clash', 'surfboard',
       ];
       const config = configManager.getConfig();
       $scope.publicInfo.toUpdateSubscribePage = () => {
