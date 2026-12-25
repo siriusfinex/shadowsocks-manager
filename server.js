@@ -51,7 +51,13 @@ if(cluster.isMaster) {
     }
   });
   cluster.on('exit', (worker, code, signal) => {
-    if(code === 0) { return; }
+    if(code === 0) {
+      if(Object.keys(cluster.workers).length === 0) {
+        rl.close();
+        process.exit(0);
+      }
+      return;
+    }
     logger.error(`worker [${ worker.process.pid }][${ worker.id }] died`);
     for(const w in cluster.workers) {
       process.env.mainWorker = w;
