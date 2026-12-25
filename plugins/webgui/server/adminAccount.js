@@ -336,6 +336,71 @@ exports.getSubscribeAccountForUser = async (req, res) => {
       }
       return res.send(yaml.safeDump(generatedConfig));
     }
+    if(type === 'surfboard') {
+      const siteUrl = appConfig.get('plugins.webgui.site');
+      const updateInterval = appConfig.get('plugins.webgui.clashUpdateInterval');
+      const managedInterval = Math.max(900, Math.floor((Number(updateInterval) || 24) * 3600));
+      const baseOrigin = siteUrl ? siteUrl.replace(/\/$/, '') : `${req.protocol}://${req.get('host')}`;
+      const managedUrl = `${baseOrigin}${req.originalUrl}`;
+
+      const ssLines = subscribeAccount.server.map(server => {
+        const name = server.subscribeName || server.name;
+        return `${name} = ss, ${server.host}, ${subscribeAccount.account.port + server.shift}, encrypt-method=${server.method}, password=${subscribeAccount.account.password}, udp-relay=true`;
+      });
+      const trojanLines = trojanServers.map(server => {
+        const name = server.subscribeName || server.name;
+        return `${name} = trojan, ${server.host}, ${server.tjPort}, password=${subscribeAccount.account.port}:${subscribeAccount.account.password}, udp-relay=true`;
+      });
+      const allProxyNames = [
+        ...subscribeAccount.server.map(server => server.subscribeName || server.name),
+        ...trojanServers.map(server => server.subscribeName || server.name),
+      ];
+      const realProxyNames = [
+        ...subscribeAccount.server.filter(server => server.id !== 0).map(server => server.subscribeName || server.name),
+        ...trojanServers.map(server => server.subscribeName || server.name),
+      ];
+      const autoMembers = realProxyNames.length ? realProxyNames : (allProxyNames.length ? allProxyNames : ['DIRECT']);
+      const proxyMembers = allProxyNames.length ? ['Auto', ...allProxyNames, 'DIRECT'] : ['DIRECT'];
+
+      if (siteUrl) {
+        res.setHeader('profile-web-page-url', siteUrl);
+      }
+      if (updateInterval) {
+        res.setHeader('profile-update-interval', String(updateInterval));
+      }
+      res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+
+      const surfboardConfig = [
+        `#!MANAGED-CONFIG ${managedUrl} interval=${managedInterval} strict=false`,
+        '',
+        '[General]',
+        'loglevel = notify',
+        'skip-proxy = 127.0.0.1, 192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12, 100.64.0.0/10, localhost, *.local',
+        'dns-server = 223.5.5.5, 119.29.29.29, system',
+        'proxy-test-url = http://www.gstatic.com/generate_204',
+        '',
+        '[Proxy]',
+        ...ssLines,
+        ...trojanLines,
+        '',
+        '[Proxy Group]',
+        `Proxy = select, ${proxyMembers.join(', ')}`,
+        `Auto = url-test, ${autoMembers.join(', ')}, url=http://www.gstatic.com/generate_204, interval=600, tolerance=100, timeout=5`,
+        'Final = select, Proxy, DIRECT',
+        '',
+        '[Rule]',
+        'DOMAIN-SUFFIX,local,DIRECT',
+        'IP-CIDR,127.0.0.0/8,DIRECT,no-resolve',
+        'IP-CIDR,172.16.0.0/12,DIRECT,no-resolve',
+        'IP-CIDR,192.168.0.0/16,DIRECT,no-resolve',
+        'IP-CIDR,10.0.0.0/8,DIRECT,no-resolve',
+        'IP-CIDR,100.64.0.0/10,DIRECT,no-resolve',
+        'GEOIP,CN,DIRECT',
+        'FINAL,Final',
+      ].join('\n');
+
+      return res.send(surfboardConfig);
+    }
     if(type === 'mellow') {
       const template = [
         '[Endpoint]',
